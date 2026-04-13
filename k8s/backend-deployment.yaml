@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: athlix-backend
+  labels:
+    app: athlix-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: athlix-backend
+  template:
+    metadata:
+      labels:
+        app: athlix-backend
+    spec:
+      containers:
+        - name: backend
+          image: athlix-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: athlix-secrets
+          resources:
+            requests:
+              memory: '128Mi'
+              cpu: '250m'
+            limits:
+              memory: '512Mi'
+              cpu: '500m'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: athlix-backend-svc
+spec:
+  selector:
+    app: athlix-backend
+  ports:
+    - port: 3000
+      targetPort: 3000
+  type: ClusterIP

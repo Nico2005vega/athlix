@@ -1,0 +1,9 @@
+{
+  "tailwindCSS.includeLanguages": {
+    "css": "CSS"
+  },
+  "css.validate": false,
+  "editor.quickSuggestions": {
+    "strings": true
+  }
+}

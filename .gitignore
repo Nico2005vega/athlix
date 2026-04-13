@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.jar
+build/
+target/
+dist/
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* =========================
+   THEME (Tailwind v4)
+   ========================= */
+@theme {
+  --color-primary-50: #f0fdf4;  /* Verde muy claro */
+  --color-primary-100: #dcfce7; /* Verde claro */
+  --color-primary-200: #bbf7d0; /* Verde suave */
+  --color-primary-300: #86efac; /* Verde menta */
+  --color-primary-400: #4ade80; /* Verde saludable */
+  --color-primary-500: #22c55e; /* Verde principal */
+  --color-primary-600: #16a34a; /* Verde oscuro suave */
+  --color-primary-700: #15803d; /* Verde profundo */
+  --color-primary-800: #166534; /* Verde intenso */
+  --color-primary-900: #14532d; /* Verde muy oscuro */
+
+  --color-accent-50: #f0f9ff;  /* Azul agua muy claro */
+  --color-accent-100: #e0f2fe; /* Azul agua claro */
+  --color-accent-200: #bae6fd; /* Azul agua suave */
+  --color-accent-300: #7dd3fc; /* Azul cielo */
+  --color-accent-400: #38bdf8; /* Azul agua */
+  --color-accent-500: #0ea5e9; /* Azul agua principal */
+  --color-accent-600: #0284c7; /* Azul agua oscuro */
+  --color-accent-700: #0369a1; /* Azul profundo */
+  --color-accent-800: #075985; /* Azul intenso */
+  --color-accent-900: #0c4a6e; /* Azul muy oscuro */
+
+  --color-neutral-50: #fafaf9;  /* Beige muy claro */
+  --color-neutral-100: #f5f5f4; /* Beige claro */
+  --color-neutral-200: #e7e5e4; /* Beige suave */
+  --color-neutral-300: #d6d3d1; /* Beige */
+  --color-neutral-400: #a8a29e; /* Gris beige */
+  --color-neutral-500: #78716c; /* Gris neutro */
+  --color-neutral-600: #57534e; /* Gris oscuro */
+  --color-neutral-700: #44403c; /* Gris profundo */
+  --color-neutral-800: #292524; /* Gris intenso */
+  --color-neutral-900: #1c1917; /* Gris muy oscuro */
+
+  --color-success: #22c55e; /* Verde saludable */
+  --color-warning: #f59e0b; /* Amarillo suave */
+  --color-danger: #ef4444; /* Rojo suave */
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* =========================
+   VARIABLES GLOBALES (THEME)
+   ========================= */
+@layer base {
+  :root {
+    --text: #57534e; /* Gris neutro suave */
+    --text-h: #292524; /* Gris intenso para headings */
+    --bg: #fafaf9; /* Beige muy claro */
+    --border: #e7e5e4; /* Beige suave */
+    --code-bg: #f5f5f4; /* Beige claro */
+    --accent: #0ea5e9; /* Azul agua */
+    --accent-bg: rgba(14, 165, 233, 0.1); /* Azul agua muy suave */
+    --accent-border: rgba(14, 165, 233, 0.3); /* Azul agua borde */
+    --social-bg: rgba(231, 229, 228, 0.5); /* Beige social */
+
+    --shadow:
+      rgba(0,0,0,0.05) 0 10px 15px -3px,
+      rgba(0,0,0,0.03) 0 4px 6px -2px;
+
+    --sans: 'Inter', system-ui, sans-serif;
+    --heading: 'Inter', system-ui, sans-serif;
+    --mono: ui-monospace, Consolas, monospace;
+
+    font: 18px/150% var(--sans); /* Línea más alta para legibilidad */
+    letter-spacing: 0.18px;
+
+    color-scheme: light dark;
+    color: var(--text);
+    background: var(--bg);
+
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 1024px) {
+    :root {
+      font-size: 16px;
+    }
+
+    #root {
+      padding: 1rem 0.5rem; /* Menos padding en tablets */
+    }
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      font-size: 14px;
+    }
+
+    #root {
+      padding: 0.5rem 0.25rem; /* Padding mínimo en móviles */
+      border-inline: none; /* Sin bordes en móviles */
+    }
+
+    h1 {
+      font-size: 36px; /* H1 más pequeño en móviles */
+      margin: 24px 0;
+    }
+
+    h2 {
+      font-size: 24px; /* H2 más pequeño en móviles */
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    :root {
+      font-size: 12px;
+    }
+
+    #root {
+      padding: 0.25rem;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 16px 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #d6d3d1; /* Beige claro en dark */
+      --text-h: #f5f5f4; /* Beige muy claro */
+      --bg: #1c1917; /* Gris muy oscuro */
+      --border: #44403c; /* Gris profundo */
+      --code-bg: #292524; /* Gris intenso */
+      --accent: #38bdf8; /* Azul agua claro */
+      --accent-bg: rgba(56, 189, 248, 0.15); /* Azul agua suave */
+      --accent-border: rgba(56, 189, 248, 0.5); /* Azul agua borde */
+      --social-bg: rgba(68, 64, 60, 0.5); /* Gris social */
+
+      --shadow:
+        rgba(0,0,0,0.2) 0 10px 15px -3px,
+        rgba(0,0,0,0.1) 0 4px 6px -2px;
+    }
+
+    #social .button-icon {
+      filter: invert(1) brightness(2);
+    }
+  }
+
+  html {
+    font-family: var(--sans);
+  }
+
+  body {
+    @apply antialiased;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6; /* Mejor legibilidad */
+  }
+
+  #root {
+    width: 1126px;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    border-inline: 1px solid var(--border);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 2rem 1rem; /* Espacios amplios */
+  }
+
+  h1,
+  h2 {
+    font-family: var(--heading);
+    font-weight: 500;
+    color: var(--text-h);
+  }
+
+  h1 {
+    font-size: 48px; /* Más grande pero suave */
+    letter-spacing: -1.44px;
+    margin: 32px 0;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 28px; /* Tamaño cómodo */
+    line-height: 1.3;
+    letter-spacing: -0.28px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0 0 1rem 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 15px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: var(--text-h);
+  }
+}
+
+/* =========================
+   COMPONENTES TAILWIND
+   ========================= */
+@layer components {
+
+  .btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed; /* Más padding */
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed; /* Más padding */
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500 disabled:opacity-50 disabled:cursor-not-allowed; /* Más padding */
+  }
+
+  .btn-success {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-success text-white hover:bg-green-600 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed; /* Más padding */
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-danger text-white hover:bg-red-600 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed; /* Más padding */
+  }
+
+  /* Media queries para responsividad */
+  @media (max-width: 768px) {
+    .btn, .btn-primary, .btn-secondary, .btn-success, .btn-danger {
+      @apply px-4 py-2 text-sm;
+    }
+
+    .input, .input-error {
+      @apply px-4 py-2;
+    }
+
+    .card, .card-hover {
+      @apply p-4;
+    }
+  }
+
+  .input {
+    @apply w-full px-6 py-3 border border-gray-200 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed transition-all duration-200; /* Más padding */
+  }
+
+  .input-error {
+    @apply w-full px-6 py-3 border border-danger rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-danger focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed transition-all duration-200; /* Más padding */
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-2; /* Más margin */
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-8; /* Más padding */
+  }
+
+  .card-hover {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-8 hover:shadow-md transition-shadow duration-200; /* Más padding */
+  }
+
+  .progress-bar {
+    @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-primary-500 rounded-full transition-all duration-500;
+  }
+}
+
+/* =========================
+   ANIMACIONES
+   ========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0B0F19;
+  overflow-x: hidden;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s infinite;
+}
+
+/* =========================
+   SCROLLBAR
+   ========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded hover:bg-gray-400;
+}
