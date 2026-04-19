@@ -13,6 +13,7 @@ services:
 
   ml-service:
     build: ./ml-service
+    env_file: ./ml-service/.env
     ports:
       - '8000:8000'
     extra_hosts:
