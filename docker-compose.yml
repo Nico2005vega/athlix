@@ -11,6 +11,15 @@ services:
     networks:
       - athlix_net
 
+  ml-service:
+    build: ./ml-service
+    ports:
+      - '8000:8000'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - athlix_net
+
   frontend:
     build: ./frontend
     ports:
