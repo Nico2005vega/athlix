@@ -99,9 +99,7 @@ const NutricionView = () => {
                     <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
                         Nutrición
                     </h1>
-                    <p className="text-[#64748B] text-sm mt-1 capitalize">
-                        {format(new Date(fechaSeleccionada + 'T12:00:00'), "EEEE, d 'de' MMMM", { locale: es })}
-                    </p>
+                    <p className="text-[#64748B] text-sm mt-1">Ten un buen equilibrio nutricional</p>
                 </div>
                 <div className="flex items-center gap-3 flex-wrap">
                     <div className="flex items-center gap-1.5">

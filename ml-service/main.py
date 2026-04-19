@@ -6,17 +6,16 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-from app.routes.prediccion_routes import router as prediccion_router
+from app.routes.imc_routes import router as imc_router
 
 load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
 app = FastAPI(
     title="Athlix ML Service",
-    description="Microservicio de Machine Learning para predicción de peso",
-    version="1.0.0"
+    description="Microservicio de Machine Learning para prediccion de IMC con KNIME",
+    version="2.0.0"
 )
 
-# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -25,25 +24,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ==========================================
-# REGISTRO DE ROUTERS
-# ==========================================
-
-app.include_router(prediccion_router)
-
-
-# ==========================================
-# ENDPOINTS BASE
-# ==========================================
+app.include_router(imc_router)
 
 @app.get("/")
 async def root():
     return {
         "servicio": "Athlix ML Service",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "estado": "activo"
     }
-
 
 @app.get("/health")
 async def health_check():
@@ -51,11 +40,6 @@ async def health_check():
         "status": "healthy",
         "service": "ml-service"
     }
-
-
-# ==========================================
-# ARRANQUE
-# ==========================================
 
 if __name__ == "__main__":
     port = int(os.getenv("ML_PORT", 8000))

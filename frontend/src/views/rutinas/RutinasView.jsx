@@ -81,7 +81,7 @@ const RutinasView = () => {
     };
 
     return (
-        <div className="space-y-6 p-6 min-h-screen bg-[#0B0F19]">
+        <div className="space-y-6 px-10 py-6 min-h-screen bg-[#0B0F19]">
 
             {/* HEADER */}
             <div className="flex items-start justify-between">
@@ -202,7 +202,6 @@ const RutinasView = () => {
                         const sesionesHechas = rutina.sesiones.filter(s => s.completada_esta_semana).length;
                         const totalSesiones = rutina.sesiones.length;
 
-                        // Diccionario de traducción ejercicios EN → ES
                         const traducirEjercicio = (nombre) => {
                             const dict = {
                                 'barbell': 'Barra', 'dumbbell': 'Mancuerna', 'bench press': 'Press de banca',
@@ -226,15 +225,12 @@ const RutinasView = () => {
                                 'single arm': 'Un brazo', 'alternating': 'Alternado',
                             };
                             let resultado = nombre.toLowerCase();
-                            // Reemplazar términos conocidos
                             Object.entries(dict).forEach(([en, es]) => {
                                 resultado = resultado.replace(new RegExp(en, 'gi'), es);
                             });
-                            // Capitalizar primera letra
                             return resultado.charAt(0).toUpperCase() + resultado.slice(1);
                         };
 
-                        // Icono por grupo muscular/enfoque
                         const iconoSesion = (enfoque = '') => {
                             const map = {
                                 PECHO: '🫁', PECHO_TRICEPS: '🫁', ESPALDA: '🔙', ESPALDA_BICEPS: '🔙',
@@ -246,11 +242,7 @@ const RutinasView = () => {
 
                         return (
                             <div style={glassCard} className="p-6">
-
-                                {/* Header rediseñado */}
                                 <div className="flex flex-col gap-4 mb-5">
-
-                                    {/* Barra de progreso semanal */}
                                     <div className="flex items-center gap-3">
                                         <div className="flex gap-1.5 flex-1">
                                             {rutina.sesiones.map((s, i) => (
@@ -270,8 +262,6 @@ const RutinasView = () => {
                                             {sesionesHechas}/{totalSesiones} semana
                                         </span>
                                     </div>
-
-                                    {/* Título + botón */}
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-3">
                                             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0"
@@ -301,11 +291,7 @@ const RutinasView = () => {
                                         )}
                                     </div>
                                 </div>
-
-                                {/* Divisor */}
                                 <div className="h-px mb-4" style={{ background: 'rgba(255,255,255,0.05)' }} />
-
-                                {/* Ejercicios o celebración */}
                                 {todasCompletadas ? (
                                     <div className="flex flex-col items-center py-6 gap-2">
                                         <span className="text-4xl">🎉</span>
@@ -314,35 +300,31 @@ const RutinasView = () => {
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-1 gap-2">
-                                        {proximaSesion.ejercicios?.map((ejercicio, idx) => (<div key={ejercicio.ejercicio_rutina_id}
-                                            className="flex items-center gap-3 p-3 rounded-xl"
-                                            style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
-                                        >
-                                            {/* Número */}
-                                            <span className="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-bold shrink-0"
-                                                style={{ background: 'rgba(124,58,237,0.15)', color: '#A78BFA' }}>
-                                                {idx + 1}
-                                            </span>
-                                            {/* Nombre */}
-                                            <p className="text-sm font-medium text-[#F1F5F9] flex-1 truncate">
-                                                {traducirEjercicio(ejercicio.nombre_ejercicio)}
-                                            </p>
-                                            {/* Series × Reps */}
-                                            <span className="text-[11px] text-[#A78BFA] whitespace-nowrap px-2 py-0.5 rounded-md"
-                                                style={{ background: 'rgba(124,58,237,0.1)' }}>
-                                                {ejercicio.series_objetivo}×{ejercicio.repeticiones_objetivo}
-                                            </span>
-                                            {/* Peso */}
-                                            {ejercicio.peso_inicial > 0 && (
-                                                <span className="text-[11px] text-[#64748B] whitespace-nowrap">
-                                                    {ejercicio.peso_inicial}kg
+                                        {proximaSesion.ejercicios?.map((ejercicio, idx) => (
+                                            <div key={ejercicio.ejercicio_rutina_id}
+                                                className="flex items-center gap-3 p-3 rounded-xl"
+                                                style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
+                                            >
+                                                <span className="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-bold shrink-0"
+                                                    style={{ background: 'rgba(124,58,237,0.15)', color: '#A78BFA' }}>
+                                                    {idx + 1}
                                                 </span>
-                                            )}
-                                            {/* Descanso */}
-                                            <span className="text-[11px] text-[#64748B] whitespace-nowrap">
-                                                {ejercicio.descanso_segundos}s
-                                            </span>
-                                        </div>
+                                                <p className="text-sm font-medium text-[#F1F5F9] flex-1 truncate">
+                                                    {traducirEjercicio(ejercicio.nombre_ejercicio)}
+                                                </p>
+                                                <span className="text-[11px] text-[#A78BFA] whitespace-nowrap px-2 py-0.5 rounded-md"
+                                                    style={{ background: 'rgba(124,58,237,0.1)' }}>
+                                                    {ejercicio.series_objetivo}×{ejercicio.repeticiones_objetivo}
+                                                </span>
+                                                {ejercicio.peso_inicial > 0 && (
+                                                    <span className="text-[11px] text-[#64748B] whitespace-nowrap">
+                                                        {ejercicio.peso_inicial}kg
+                                                    </span>
+                                                )}
+                                                <span className="text-[11px] text-[#64748B] whitespace-nowrap">
+                                                    {ejercicio.descanso_segundos}s
+                                                </span>
+                                            </div>
                                         ))}
                                     </div>
                                 )}
@@ -370,8 +352,6 @@ const RutinasView = () => {
                 size="lg"
             >
                 <form onSubmit={handleGenerarRutina} className="space-y-6">
-
-                    {/* Objetivo */}
                     <div>
                         <label style={labelStyle}>Objetivo principal</label>
                         <div className="grid grid-cols-2 gap-3">
@@ -392,8 +372,6 @@ const RutinasView = () => {
                             ))}
                         </div>
                     </div>
-
-                    {/* Días */}
                     <div>
                         <label style={labelStyle}>Días de entrenamiento por semana</label>
                         <div className="flex gap-2">
@@ -414,8 +392,6 @@ const RutinasView = () => {
                             ))}
                         </div>
                     </div>
-
-                    {/* Duración */}
                     <div>
                         <label style={labelStyle}>Duración de cada sesión (minutos)</label>
                         <input
@@ -430,8 +406,6 @@ const RutinasView = () => {
                             <span>120 min</span>
                         </div>
                     </div>
-
-                    {/* Nivel */}
                     <div>
                         <label style={labelStyle}>Nivel de experiencia</label>
                         <div className="grid grid-cols-3 gap-3">
@@ -452,8 +426,6 @@ const RutinasView = () => {
                             ))}
                         </div>
                     </div>
-
-                    {/* Equipamiento */}
                     <div>
                         <label style={labelStyle}>Equipamiento disponible</label>
                         <div className="grid grid-cols-2 gap-3">
@@ -474,8 +446,6 @@ const RutinasView = () => {
                             ))}
                         </div>
                     </div>
-
-                    {/* Botones */}
                     <div className="flex gap-3 pt-2">
                         <button
                             type="button"
@@ -494,7 +464,6 @@ const RutinasView = () => {
                             {isLoading ? 'Generando...' : 'Generar rutina'}
                         </button>
                     </div>
-
                 </form>
             </Modal>
         </div>

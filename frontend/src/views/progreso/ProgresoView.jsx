@@ -28,7 +28,12 @@ const ProgresoView = () => {
     const { resumen, progresoDelDia, isLoading, error, refrescar } = useDashboardViewModel();
 
     const prog = progresoDelDia;
-    const hoy = format(new Date(), "EEEE, d 'de' MMMM", { locale: es });
+
+    const mensajesMotivacionales = [
+        'La consistencia es la clave del éxito',
+
+    ];
+    const mensajeHoy = mensajesMotivacionales[new Date().getDay() % mensajesMotivacionales.length];
 
     if (isLoading) {
         return (
@@ -77,7 +82,7 @@ const ProgresoView = () => {
                     <h1 className="text-3xl font-bold text-white capitalize" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
                         Progreso
                     </h1>
-                    <p className="text-[#64748B] text-sm mt-1 capitalize">{hoy}</p>
+                    <p className="text-[#64748B] text-sm mt-1">{mensajeHoy}</p>
                 </div>
                 <button onClick={refrescar}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl text-[#9CA3AF] text-sm border border-white/[0.07] hover:bg-white/5 transition"
