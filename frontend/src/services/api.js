@@ -108,10 +108,11 @@ api.interceptors.response.use(
             return api(originalRequest);
 
         } catch (refreshError) {
-            // Refresh falló — limpiar sesión
+            // Refresh falló — limpiar sesión completa (tokens + store persistido)
             processQueue(refreshError, null);
             localStorage.removeItem('accessToken');
             localStorage.removeItem('refreshToken');
+            localStorage.removeItem('auth-storage');
             window.location.href = '/login';
             return Promise.reject(refreshError);
 

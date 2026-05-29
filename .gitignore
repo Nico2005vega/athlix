@@ -1,10 +1,113 @@
-node_modules/
+# ============================================================
+# ATHLIX — .gitignore profesional
+# ============================================================
+
+# --------------- SECRETOS / CONFIGURACIÓN LOCAL ---------------
 .env
-*.jar
-build/
-target/
+.env.local
+.env.production
+.env.staging
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --------------- NODE.JS ---------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+.pnp.*
 dist/
+.cache/
+
+# --------------- PYTHON ---------------
 __pycache__/
+*.py[cod]
+*$py.class
 *.pyc
+*.pyo
+.Python
 .venv/
 venv/
+env/
+ENV/
+pip-log.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --------------- JAVA / KOTLIN / GRADLE ---------------
+.gradle/
+build/
+target/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+.mtj.tmp/
+hs_err_pid*
+MANIFEST.MF
+
+# --------------- MAVEN ---------------
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# --------------- DOCKER ---------------
+.docker/
+
+# --------------- IDEs ---------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.vs/
+
+# --------------- SISTEMA OPERATIVO ---------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V8
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --------------- LOGS ---------------
+*.log
+logs/
+*.log.*
+
+# --------------- TEMPORALES ---------------
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# --------------- COBERTURA / TESTING ---------------
+coverage/
+*.lcov
+.nyc_output/
+
+# --------------- ARCHIVOS BINARIOS GRADLE ---------------
+*.bin
+*.lock

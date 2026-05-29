@@ -12,26 +12,30 @@ export const auditMiddleware = async (req, res, next) => {
 
         const usuarioId = req.user?.id ?? null;
 
+        const accion = determinarAccion(req.method, fullPath, res.statusCode);
+        const ip = req.ip || req.connection?.remoteAddress;
+        const descripcion = generarDescripcion(req.method, fullPath, req.params, req.body);
+
         try {
-            await pool.query(
-                `INSERT INTO auditoria_sistema (
-                    usuario_id, accion, tabla_afectada, metodo_http,
-                    endpoint, ip_origen, user_agent, codigo_estado,
-                    duracion_ms, detalles
-                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-                [
-                    usuarioId,
-                    determinarAccion(req.method, fullPath, res.statusCode),
-                    extractTableName(fullPath),
-                    req.method,
-                    fullPath,
-                    req.ip || req.connection?.remoteAddress,
-                    req.get('user-agent'),
-                    res.statusCode,
-                    duration,
-                    JSON.stringify(generarDescripcion(req.method, fullPath, req.params, req.body)),
-                ]
-            );
+            await Promise.all([
+                pool.query(
+                    `INSERT INTO auditoria_sistema (
+                        usuario_id, accion, tabla_afectada, metodo_http,
+                        endpoint, ip_origen, user_agent, codigo_estado,
+                        duracion_ms, detalles
+                    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+                    [
+                        usuarioId, accion, extractTableName(fullPath), req.method,
+                        fullPath, ip, req.get('user-agent'), res.statusCode,
+                        duration, JSON.stringify(descripcion),
+                    ]
+                ),
+                pool.query(
+                    `INSERT INTO audit_logs (usuario_id, tipo_accion, descripcion, ip_address)
+                     VALUES ($1, $2, $3, $4)`,
+                    [usuarioId, accion, descripcion.mensaje, ip]
+                ),
+            ]);
         } catch (error) {
             console.error('Error al registrar auditoría:', error);
         }
